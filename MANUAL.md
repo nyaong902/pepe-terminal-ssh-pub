@@ -1,4 +1,4 @@
-# PePe Terminal(SSH) 사용자 매뉴얼 (v2.2.23)
+# PePe Terminal(SSH) 사용자 매뉴얼 (v2.6.11)
 
 > SSH/SFTP 터미널 클라이언트 — 다중 세션, 분할 뷰, ProxyJump, 일괄 작업, Claude 채팅, SQL 도구 지원.
 
@@ -529,13 +529,23 @@ v2.6.11 부터는 한 대화에 **여러 AI 를 함께 불러** 서로 반박하
 - **🗑** — 대화 + 컨텍스트 초기화
 - **Enter** — 전송 / **Shift+Enter** — 줄바꿈
 
-### AI 에이전트 전환 — v2.1.0+
+### AI 에이전트 전환 — v2.1.0+ (목록은 v2.6.11 기준)
 
-채팅창 상단의 에이전트 탭(**Claude / Gemini / Codex**)으로 실시간 전환. 각 에이전트는 별도 CLI 백엔드를 사용하며 모델/권한 설정이 독립적으로 유지됩니다.
+채팅창 상단의 에이전트 탭으로 실시간 전환합니다. 에이전트마다 백엔드가 다르고, 모델·권한
+설정은 **각각 따로** 유지됩니다.
 
-- **Claude** — `claude-code` CLI. Opus/Sonnet/Haiku 모델, Plan 모드, 1M·200k 컨텍스트 윈도우.
-- **Gemini** — `gemini` CLI. 2.5/3 계열 모델(Flash/Pro/Flash Lite), `--yolo` 자동승인 토글.
-- **Codex** — `codex` CLI. GPT-5 계열·o3/o4 모델, sandbox 권한(Suggest/Auto-edit/Full-auto) 드롭다운.
+| 탭 | 백엔드 | 모델 · 설정 |
+|---|---|---|
+| **Claude** | `claude` CLI | Opus/Sonnet/Haiku, 1M·200k 컨텍스트, Plan 모드, 도구별 승인, 응답 중 끼어들기 |
+| **Copilot** | `copilot` CLI (GitHub Copilot CLI) | CLI 가 주는 모델 목록 |
+| **Antigravity** | `agy` CLI | Gemini 3.8 Flash(High/Medium) · Gemini 3.1 Pro(High) · Claude Sonnet 4.6 · Claude Opus 4.6 · GPT-OSS 120B, `--dangerously-skip-permissions` 자동승인 토글 |
+| **Codex** | `codex` CLI | GPT-5 계열, 권한 드롭다운(권한 요청 / 자동 검토 / 전체 권한) |
+| **OmniRoute** | 로컬 AI 게이트웨이 (OpenAI 호환 HTTP) | 주소·API 키를 옵션에서 지정 |
+| **Custom LLM** | OpenAI 호환 엔드포인트 (LM Studio 등) | 주소·API 키를 옵션에서 지정 |
+
+> **Gemini 탭은 없어졌습니다.** `gemini` CLI 자리를 **Antigravity**(`agy`)가 대신합니다 —
+> Gemini 계열 모델은 Antigravity 에서 고릅니다. 예전에 Gemini 로 주고받은 대화와 대화방
+> 참가자는 그대로 남아 계속 동작합니다.
 
 ### 사용량 / 한도 모니터링 — v2.1.0+
 
@@ -543,7 +553,8 @@ v2.6.11 부터는 한 대화에 **여러 AI 를 함께 불러** 서로 반박하
 
 - **Claude** — assistant 이벤트에서 토큰 사용량 누적 + `/usage` API 조회로 5h/Weekly 한도, Claude Design, Sonnet 전용 한도 표시.
 - **Codex `/status`** — 패널 오픈 시 자동 1회 PTY 프로브. Model/Directory/Permissions/Account/Collaboration mode/Session/5h limit/Weekly limit 표시. 버튼으로 수동 갱신. 계정 사용량 페이지(chatgpt.com/codex/settings/usage) 바로가기.
-- **Gemini `/stats model`** — 자동 1회 프로브. Auth Method/Tier/Daily 사용 % + 모델별 Requests·Errors·Avg Latency·Total/Input/Thoughts/Output 토큰 표시. "No API calls" 이면 모두 0 으로 표시. AI Studio Usage 페이지 바로가기.
+- **Antigravity `/usage`** — 계정과 모델 묶음별로 **Weekly · 5-Hour 남은 비율**과 갱신까지 남은 시간을 표시.
+- **Gemini `/stats model`** — 예전 Gemini 대화에서만 보입니다(탭은 없어졌습니다). Auth Method/Tier/Daily 사용 % + 모델별 Requests·Errors·Avg Latency·토큰 표시. AI Studio Usage 페이지 바로가기.
 
 ### 멀티 에이전트 대화방 — v2.6.11+
 
@@ -554,7 +565,7 @@ v2.6.11 부터는 한 대화에 **여러 AI 를 함께 불러** 서로 반박하
 
 채팅 상단 **에이전트 초대** → 이름 · 역할 · 엔진 · 모델을 정합니다.
 
-- 엔진 — **Claude / Codex / Gemini / Copilot / Antigravity / OmniRoute / Custom LLM**
+- 엔진 — **Claude / Codex / Antigravity / Copilot / OmniRoute / Custom LLM** (한 방에 최대 6명)
 - 모델은 목록에서 고릅니다(직접 적지 않습니다)
 - **역할** 은 그 참가자의 자리입니다. "일부러 반대 입장에서 허점을 찌른다" 처럼 적어 두면
   매 발언 앞에 붙어 그 자리를 지킵니다
